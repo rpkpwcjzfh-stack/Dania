@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Seni Seviyor Muyum?</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, pink, #ffb6c1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.box {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  width: 300px;
+}
+
+.bears {
+  font-size: 60px;
+  display: flex;
+  justify-content: space-between;
+  transition: 0.5s;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: hotpink;
+  color: white;
+  cursor: pointer;
+}
+
+.hearts span {
+  position: absolute;
+  animation: float 3s linear forwards;
+  font-size: 24px;
+}
+
+@keyframes float {
+  from { bottom: 0; opacity: 1; }
+  to { bottom: 100%; opacity: 0; }
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>هل تحبني؟ <br><span style="font-size:16px">Güzelim</span></h2>
+
+  <div class="bears" id="bears">
+    🧸 🧸
+  </div>
+
+  <br>
+  <button onclick="evet()">EVET</button>
+
+  <h3 id="yazi" class="hidden">Ben de seni çok seviyorum ❤️</h3>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+function evet() {
+  document.getElementById("bears").style.justifyContent = "center";
+  document.getElementById("yazi").classList.remove("hidden");
+
+  for (let i = 0; i < 30; i++) {
+    let heart = document.createElement("span");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "%";
+    document.getElementById("hearts").appendChild(heart);
+
+    setTimeout(() => heart.remove(), 3000);
+  }
+}
+</script>
+
+</body>
+</html>
